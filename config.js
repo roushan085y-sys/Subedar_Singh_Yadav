@@ -6,7 +6,7 @@ const CONFIG = {
   status: "Aapki yaad hamesha saath hai.",
   // about: "Dada ji, aapka pyaar aur aashirwad hamesha hamare saath rahega.",
 
-  photo: "image/subedar.png",          // dada ji ki transparent PNG, e.g. "image/dada.png"
+  photo: "subedar.png",          // dada ji ki transparent PNG, e.g. "image/dada.png"
   logoImage: "",
 
   nav: [
