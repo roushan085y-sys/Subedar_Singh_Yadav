@@ -3,22 +3,33 @@
   if (!sec) return;
   /* ✏️ Cloudinary photo link: naam (chhote akshar) ke aage paste karo */
   const LINKS = {
-    dada: '',
-    jitendra: '', bhola: '', gorakh: '', manorma: '', rinku: '',
-    amit: '', anuj: '', akash: '', roushan: '', sapna: '',
-    juhee: '', payal: '', shivam: '', shivani: ''
+    dada: 'https://res.cloudinary.com/doczpattu/image/upload/v1798381489/Elderly_Man_Portrait_Cutout_niexiy.png',
+    jitendra: '',
+    bhola: 'https://res.cloudinary.com/doczpattu/image/upload/v1798382060/papa_u5islk.jpg',
+    gorakh: '',
+    manorma: '',
+    rinku: '',
+    amit: 'https://res.cloudinary.com/doczpattu/image/upload/v1798381943/111111_eayegy.jpg',
+    anuj: 'https://res.cloudinary.com/doczpattu/image/upload/v1798381942/12_kwmuz0.jpg',
+    akash: 'https://res.cloudinary.com/doczpattu/image/upload/v1798382555/akash_qya5jr.jpg',
+    roushan: 'https://res.cloudinary.com/doczpattu/image/upload/v1798382314/WhatsApp_Image_2026-01-29_at_12.00.24_AM_caow85.png',
+    sapna: 'https://res.cloudinary.com/doczpattu/image/upload/v1798381738/WhatsApp_Image_2026-12-27_at_5.45.56_PM_jdtfu2.jpg',
+    juhee: 'https://res.cloudinary.com/doczpattu/image/upload/v1798381942/122_zqrwe1.jpg',
+    payal: 'https://res.cloudinary.com/doczpattu/image/upload/v1798381623/WhatsApp_Image_2026-12-26_at_7.18.36_PM_hnic30.jpg',
+    shivam: 'https://res.cloudinary.com/doczpattu/image/upload/v1798381940/123_fwgfsm.jpg',
+    shivani: '',
   };
 
   const kids = [
-    { name: 'Jitendra singh yadav', role: 'Bade Bete', kids: ['Amit', 'Anuj'] },
-    { name: 'Bhola singh yadav', role: 'Beta', kids: ['Akash', 'Roushan', 'Sapna'] },
-    { name: 'Gorakh singh yadav', role: 'Beta', kids: ['Juhee', 'Payal', 'Shivam', 'Shivani'] },
+    { name: 'Jitendra Singh Yadav', role: 'Bade Bete', kids: ['Amit', 'Anuj', 'Payal'] },
+    { name: 'Bhola Singh Yadav', role: 'Beta', kids: ['Akash', 'Roushan', 'Sapna'] },
+    { name: 'Gorakh Singh Yadav', role: 'Beta', kids: ['Juhee', 'Shivam', 'Shivani'] },
     { name: 'Manorma', role: 'Badi Beti', kids: [] },
     { name: 'Rinku', role: 'Beti', kids: [] }
   ];
 
   /* photo: image/family/naam.jpg (chhote akshar). Photo na ho to naam ka pehla akshar dikhega */
-  const node = (name, role, cls = '', file = name.toLowerCase()) => `<div class="node ${cls}">
+  const node = (name, role, cls = '', file = name.split(' ')[0].toLowerCase()) => `<div class="node ${cls}">
     <span class="face">${name[0]}<img src="${LINKS[file] || `image/family/${file}.jpg`}" alt="${name}" onerror="this.remove()"></span>
     <span><b>${name}</b>${role ? `<small>${role}</small>` : ''}</span></div>`;
 
