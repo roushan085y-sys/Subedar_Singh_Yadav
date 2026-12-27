@@ -57,7 +57,7 @@ const CONFIG = {
     { n: 3, suffix: "", label: "Sons" },
     { n: 2, suffix: "", label: "Daughters" },
     { n: 9, suffix: "", label: "Grandchildren" },
-    { n: 7, suffix: "", label: "Years of farm duty" }
+    { n: 14, suffix: "", label: "Years of farm duty" }
   ],
 
   testimonialsTitle: "Parivaar ki yaadein",
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.head.insertAdjacentHTML('beforeend', '<style>.name{font-size:clamp(24px,6.6vw,118px)!important}@media(max-width:820px){.name{font-size:7vw!important}}</style>');
 
   if (q('#scene')) {
-    set('#portfolio .head .btn-solid', 'Saari yaadein dekhein →');
+    // set('#portfolio .head .btn-solid', 'Saari yaadein dekhein →');
     set('#cWa', 'WhatsApp par bhejein ↗');
     set('.sub', 'Shraddhanjali bhejein');
     q('[name=message]').placeholder = 'Apni yaad ya shraddhanjali likhein...';
