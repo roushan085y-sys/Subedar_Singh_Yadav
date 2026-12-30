@@ -17,7 +17,7 @@
     juhee: 'https://res.cloudinary.com/doczpattu/image/upload/v1798381942/122_zqrwe1.jpg',
     payal: 'https://res.cloudinary.com/doczpattu/image/upload/v1798381623/WhatsApp_Image_2026-12-26_at_7.18.36_PM_hnic30.jpg',
     shivam: 'https://res.cloudinary.com/doczpattu/image/upload/v1798381940/123_fwgfsm.jpg',
-    shivani: '',
+    shivani: 'https://res.cloudinary.com/doczpattu/image/upload/v1798611037/Snapchat-1300579297_smrqso.jpg',
   };
 
   const kids = [
