@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shraddhanjali – Shree Subedar Singh Yadav</title><meta name="theme-color" content="#070707">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:radial-gradient(circle at 50% 40%,#3a2606,#070707 70%);color:#f7efd9;font-family:Georgia,'Noto Serif Devanagari',serif;text-align:center;overflow-x:hidden}
+  main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:24px 16px 80px}
+  h1{font-weight:400;font-size:clamp(28px,5vw,64px);color:#f0cf6a;text-shadow:0 0 30px #a97812}
+  h2{font-weight:400;font-size:clamp(22px,3.4vw,42px)}
+  .photo{width:min(70vw,44vh);aspect-ratio:4/5;border:5px solid #d4af37;border-radius:50% 50% 24px 24px;overflow:hidden;background:#1a140a;animation:glow 4s ease-in-out infinite}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+  @keyframes glow{50%{box-shadow:0 0 70px #d4af37aa}}
+  .diyas{display:flex;gap:clamp(12px,5vw,70px)}
+  .diyas svg{width:clamp(58px,9vw,110px);overflow:visible;filter:drop-shadow(0 0 22px #ff9d2e)}
+  .lau{transform-origin:60px 52px;animation:lau .45s ease-in-out infinite alternate}
+  @keyframes lau{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.88,1.16) rotate(4deg)}}
+  canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+  .bar{position:fixed;bottom:16px;left:0;right:0;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+  button,.bar a{font:inherit;color:#f7efd9;background:#000a;border:1px solid #d4af37;border-radius:999px;padding:10px 20px;cursor:pointer;text-decoration:none}
+  #start{position:fixed;inset:0;z-index:10;width:100%;border:0;border-radius:0;background:#050505ee;font-size:clamp(20px,3vw,32px)}
+  @media (prefers-reduced-motion:reduce){.photo,.lau{animation:none}canvas{display:none}}
+</style></head>
+<body>
+<button id="start">🪔<br><br>Shraddhanjali ke liye yahan chhuein</button>
+<canvas id="sky"></canvas>
+<main>
+  <h1>॥ भावपूर्ण श्रद्धांजलि ॥</h1>
+  <div class="photo"><img alt="Shree Subedar Singh Yadav" src="https://res.cloudinary.com/doczpattu/image/upload/v1798381489/Elderly_Man_Portrait_Cutout_niexiy.png"></div>
+  <h2>श्री सूबेदार सिंह यादव</h2>
+  <p>लगभग 1933 – 16 दिसम्बर 2026</p>
+  <div class="diyas" id="diyas"></div>
+  <p>ईश्वर उनकी आत्मा को शांति प्रदान करें। ॐ शांति 🙏</p>
+</main>
+<div class="bar">
+  <button id="pushp">🌼 पुष्प अर्पित करें</button>
+  <button id="sound">🔊 संगीत बंद करें</button>
+  <button id="full">⛶ Big screen</button>
+  <a href="index.html">← Home</a>
+</div>
+<script>
+const MUSIC = '';   /* ✏️ apni shanti wali MP3 ka link (Cloudinary). Khaali ho to halki dhun khud bajegi */
+const $ = id => document.getElementById(id);
+
+$('diyas').innerHTML = `<svg viewBox="0 0 120 100"><g class="lau"><path d="M60 4C78 28 76 52 60 54C44 52 42 28 60 4Z" fill="#ff8a00"/><path d="M60 22C70 36 68 50 60 52C52 50 50 36 60 22Z" fill="#ffe45c"/></g><path d="M8 56Q60 66 112 56Q104 96 60 98Q16 96 8 56Z" fill="#a4501f"/><ellipse cx="60" cy="58" rx="52" ry="7" fill="#d9813d"/></svg>`.repeat(3);
+
+/* phool aur pankhudiyan */
+const c = $('sky'), x = c.getContext('2d');
+const size = () => { c.width = innerWidth; c.height = innerHeight; };
+size(); addEventListener('resize', size);
+const make = y => ({ x: Math.random() * innerWidth, y, v: .6 + Math.random() * 1.6, r: 6 + Math.random() * 10, a: Math.random() * 6,
+  col: ['#ff9d0a', '#ffd91f', '#de2440', '#fffdf6'][Math.random() * 4 | 0], full: Math.random() < .3 });
+let P = Array.from({ length: 60 }, () => make(Math.random() * innerHeight));
+(function fall() {
+  x.clearRect(0, 0, c.width, c.height);
+  P.forEach(p => {
+    p.y += p.v; p.a += .02;
+    x.save(); x.translate(p.x + Math.sin(p.a) * 25, p.y); x.rotate(p.a); x.fillStyle = p.col;
+    for (let i = 0; i < (p.full ? 8 : 1); i++) {
+      x.rotate(.785); x.beginPath(); x.ellipse(p.r * .6, 0, p.r * .7, p.r * .35, 0, 0, 7); x.fill();
+    }
+    x.restore();
+  });
+  P = P.filter(p => p.y < c.height + 30);
+  while (P.length < 60) P.push(make(-30));
+  requestAnimationFrame(fall);
+})();
+$('pushp').onclick = () => { if (P.length < 400) for (let i = 0; i < 80; i++) P.push(make(-Math.random() * 300)); };
+
+/* sangeet */
+let ac, audio, on = false;
+function tone(f, vol, dur) {
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.frequency.value = f; o.connect(g); g.connect(ac.destination);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * .3); g.gain.linearRampToValueAtTime(0, t + dur);
+  o.start(t); o.stop(t + dur);
+}
+function dhun() {
+  [130.8, 196, 261.6].forEach(f => tone(f, .045, 6));
+  const n = [523.3, 587.3, 659.3, 784, 880];
+  tone(n[Math.random() * n.length | 0], .03, 4);
+}
+function play(yes) {
+  on = yes;
+  $('sound').textContent = yes ? '🔊 संगीत बंद करें' : '🔇 संगीत चलाएँ';
+  if (audio) return yes ? audio.play().catch(() => {}) : audio.pause();
+  if (ac) yes ? ac.resume() : ac.suspend();
+}
+$('start').onclick = () => {
+  $('start').remove();
+  if (MUSIC) { audio = new Audio(MUSIC); audio.loop = true; audio.volume = .5; }
+  else { ac = new (window.AudioContext || window.webkitAudioContext)(); dhun(); setInterval(() => on && dhun(), 4500); }
+  play(true);
+};
+$('sound').onclick = () => play(!on);
+$('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+</script>
+</body></html>
