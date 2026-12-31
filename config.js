@@ -6,7 +6,7 @@ const CONFIG = {
   status: "Aapki yaad hamesha saath hai.",
   // about: "Dada ji, aapka pyaar aur aashirwad hamesha hamare saath rahega.",
 
-  photo: "subedar.png",          // dada ji ki transparent PNG, e.g. "image/dada.png"
+  photo: "image/subedar.png",          // dada ji ki transparent PNG, e.g. "image/dada.png"
   logoImage: "",
 
   nav: [
@@ -14,7 +14,8 @@ const CONFIG = {
     { label: "Tasveerein", href: "#portfolio" },
     { label: "Yaadein",   href: "projects.html" },
     { label: "Jeevan",    href: "about.html" },
-    { label: "Shraddhanjali", href: "#contact" }
+    { label: "Shraddhanjali", href: "#contact" },
+    { label: "Shraddhanjali Page", href: "shraddhanjali.html" },
   ],
   resume: { label: "Jeevan Parichay", href: "about.html" },
   cta:    { label: "Shraddhanjali Dein", href: "#contact" },
