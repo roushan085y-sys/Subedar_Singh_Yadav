@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memories of Dada Ji</title><meta name="theme-color" content="#070707">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--g:#d8b75a;--line:rgba(216,183,90,.28)}
+  body{min-height:100vh;background:radial-gradient(1000px 520px at 50% -10%,#4a3609aa,transparent),#08070a;color:#f6f0e1;font-family:Poppins,system-ui,sans-serif;font-weight:300;padding:22px clamp(16px,5vw,64px) 80px}
+  a{color:#f6f0e1;text-decoration:none}
+  body>a,#gate a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-size:14px}
+  h1{margin:34px auto 8px;text-align:center;font:600 clamp(36px,7vw,76px)/1.1 'Cormorant Garamond',serif;background:linear-gradient(100deg,#a67c1f,#ffe9a6,#a67c1f);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  h1+p{text-align:center;color:#cfc6ae}
+  label{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:620px;margin:30px auto 0;padding:40px 20px;cursor:pointer;text-align:center;border:1.5px dashed var(--g);border-radius:28px;background:rgba(255,255,255,.04);backdrop-filter:blur(10px);transition:transform .3s,box-shadow .3s,background .3s}
+  label::before{content:"⬆";width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#1c1503;background:linear-gradient(135deg,#ffe9a6,#b88a24)}
+  label:hover,label.over{transform:translateY(-4px);background:rgba(216,183,90,.1);box-shadow:0 24px 60px -24px var(--g)}
+  label:focus-within{outline:3px solid var(--g)}
+  input{position:absolute;opacity:0;width:1px;height:1px}
+  #msg{margin-top:18px;text-align:center;color:var(--g);min-height:24px}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px;margin-top:34px}
+  #grid figure{padding:10px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#17130b,#0d0b08);text-align:center;transition:transform .4s,box-shadow .4s;animation:in .7s backwards}
+  #grid figure:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px var(--g)}
+  @keyframes in{from{opacity:0;transform:translateY(24px)}}
+  #grid img,#grid video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000;border-radius:14px}
+  #grid video{object-fit:contain}
+  #grid figure button{margin-top:10px;background:none;color:#ff8d7f;border:1px solid #ff8d7f88;border-radius:999px;padding:8px 20px;cursor:pointer;font:inherit;font-size:13px}
+  #gate{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 30%,#33260a,#08070a 65%);display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center}
+  #gate input{position:static;opacity:1;width:270px;height:auto;padding:14px 20px;border-radius:999px;border:1px solid var(--g);background:#0d0b08;color:#fff;font:inherit;text-align:center}
+  #gate button{padding:12px 44px;border:0;border-radius:999px;font:500 15px Poppins,sans-serif;cursor:pointer;color:#1c1503;background:linear-gradient(135deg,#ffe9a6,#b88a24)}
+  @media (prefers-reduced-motion:reduce){h1,#grid figure{animation:none}}
+  #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  body{isolation:isolate}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;opacity:0;transition:opacity 1s;background:linear-gradient(120deg,#3b0d57,#0b3b63,#075e54,#7a4a06,#6b1033,#3b0d57);background-size:400% 400%}
+  body.busy::before{opacity:1;animation:colors 8s linear infinite}
+  @keyframes colors{to{background-position:400% 200%}}
+  body.busy label{animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 60px var(--g);transform:scale(1.02)}}
+  #grid figure.fresh{position:relative;border-color:#ffe9a6;animation:in .7s backwards,halo 1.6s ease-in-out .7s infinite}
+  #grid figure.fresh::after{content:"★ New star";position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,#ffe9a6,#b88a24);color:#1c1503;border-radius:999px;padding:4px 16px;font-size:12px;font-weight:500}
+  @keyframes halo{50%{box-shadow:0 0 50px #ffd86b}}
+  .toast{position:fixed;left:50%;top:40%;z-index:50;width:min(90vw,520px);transform:translate(-50%,-50%);text-align:center;padding:30px 22px;border:1px solid var(--g);border-radius:26px;background:#100c05ee;font:600 clamp(24px,4vw,34px)/1.35 'Cormorant Garamond',serif;box-shadow:0 0 90px -20px var(--g);animation:toast 5s forwards;pointer-events:none}
+  @keyframes toast{0%{opacity:0;transform:translate(-50%,-20%) scale(.8)}12%,82%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-80%)}}
+  @media (prefers-reduced-motion:reduce){body.busy::before,body.busy label,#grid figure.fresh{animation:none}}
+</style></head>
+<body>
+<a href="index.html">← Home</a>
+<h1>Dada Ji’s Memories</h1>
+<p>Every photo and video you add becomes a new star in his sky.</p>
+<label id="drop"><b>Add a photo or video</b><small>Tap here or drag and drop · up to 100 MB</small><input type="file" id="file" accept="image/*,video/*" multiple></label>
+<p id="msg" role="status"></p>
+<div id="grid"></div>
+<canvas id="sky"></canvas>
+<script>
+/* twinkling stars and shooting stars */
+const sky = document.getElementById('sky'), ctx = sky.getContext('2d');
+let stars = [], shots = [];
+function resize() {
+  sky.width = innerWidth; sky.height = innerHeight;
+  stars = Array.from({ length: 130 }, () => ({ x: Math.random() * sky.width, y: Math.random() * sky.height, r: Math.random() * 1.6 + .3, p: Math.random() * 6 }));
+}
+const shoot = () => shots.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight * .4, life: 1 });
+resize(); addEventListener('resize', resize);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(shoot, 2800);
+(function draw(t = 0) {
+  ctx.clearRect(0, 0, sky.width, sky.height);
+  stars.forEach(s => {
+    s.y -= s.r * .08; if (s.y < 0) s.y = sky.height;
+    ctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t / 900 + s.p)); ctx.fillStyle = '#ffe9a6';
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+  });
+  shots = shots.filter(s => s.life > 0);
+  shots.forEach(s => {
+    s.x += 9; s.y += 4; s.life -= .018; ctx.globalAlpha = Math.max(0, s.life); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - 80, s.y - 36); ctx.stroke();
+  });
+  requestAnimationFrame(draw);
+})();
+
+/* the newest memory shines for 20 seconds, then becomes a normal card */
+function newStar(box) {
+  box.classList.add('fresh');
+  setTimeout(() => box.classList.remove('fresh'), 20000);
+}
+function celebrate() {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role', 'status');
+  t.textContent = '✨ One more memory of Dada Ji now shines among the stars.';
+  document.body.appendChild(t);
+  for (let i = 0; i < 8; i++) setTimeout(shoot, i * 180);
+  document.querySelector('#grid .fresh:last-of-type')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => t.remove(), 5000);
+}
+
+const CLOUD = 'doczpattu';   /* aapka Cloudinary cloud name */
+const PRESET = 'dadaji';     /* Cloudinary me banaya hua "unsigned" upload preset */
+const TAG = 'dadaji';
+
+const grid = document.getElementById('grid'), msg = document.getElementById('msg'), input = document.getElementById('file');
+const shown = new Set();
+const TIME = 10 * 60 * 1000;   /* Cloudinary 10 minute tak hi yahan se delete karne deta hai */
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const gone = new Set(load('gone'));
+const mine = () => load('mine').filter(x => Date.now() - x.time < TIME);
+
+function show(type, r) {
+  if (shown.has(r.public_id) || gone.has(r.public_id)) return;
+  shown.add(r.public_id);
+  const video = type === 'video', m = document.createElement(video ? 'video' : 'img');
+  m.src = `https://res.cloudinary.com/${CLOUD}/${type}/upload/${video ? 'q_auto' : 'f_auto,q_auto'}/v${r.version}/${encodeURI(r.public_id)}.${video ? 'mp4' : r.format}`;
+  if (video) { m.controls = true; m.playsInline = true; m.preload = 'metadata'; } else { m.alt = 'Memory'; m.loading = 'lazy'; }
+  const box = document.createElement('figure');
+  box.append(m);
+  const own = mine().find(x => x.r.public_id === r.public_id);
+  if (own && own.r.delete_token) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = 'Delete';
+    b.onclick = async () => {
+      if (b.textContent === 'Delete') { b.textContent = 'Sure? Tap again'; return; }
+      b.disabled = true;
+      const fd = new FormData(); fd.append('token', own.r.delete_token);
+      try {
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/delete_by_token`, { method: 'POST', body: fd });
+        if (!res.ok) throw 0;
+        gone.add(r.public_id); save('gone', [...gone]); box.remove(); msg.textContent = 'Deleted.';
+      } catch { b.disabled = false; msg.textContent = 'Could not delete. After 10 minutes, remove it from Cloudinary.'; }
+    };
+    box.append(b);
+    setTimeout(() => b.remove(), own.time + TIME - Date.now());
+  }
+  grid.append(box);
+  return box;
+}
+
+/* pehle se upload ki hui cheezein */
+['image', 'video'].forEach(async type => {
+  try {
+    const res = await fetch(`https://res.cloudinary.com/${CLOUD}/${type}/list/${TAG}.json`);
+    if (res.ok) (await res.json()).resources.sort((a, b) => a.version - b.version).forEach(r => show(type, r));
+  } catch {}
+  mine().filter(x => x.type === type).forEach(x => show(type, x.r));
+});
+
+const drop = document.getElementById('drop');
+['dragover', 'dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => {
+  e.preventDefault(); drop.classList.toggle('over', t === 'dragover');
+  if (t === 'drop' && !input.disabled) { input.files = e.dataTransfer.files; input.onchange(); }
+}));
+
+input.onchange = async () => {
+  const files = [...input.files];
+  input.disabled = true;
+  document.body.classList.add('busy');
+  let done = 0, error = '', noToken = false;
+  for (const [i, file] of files.entries()) {
+    msg.textContent = `Uploading ${i + 1} of ${files.length}…`;
+    if (file.size > 100 * 1024 * 1024) { error = `${file.name} is larger than 100 MB.`; continue; }
+    const fd = new FormData();
+    fd.append('file', file); fd.append('upload_preset', PRESET); fd.append('tags', TAG);
+    try {
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/auto/upload`, { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error.message);
+      save('mine', [...mine(), { time: Date.now(), type: data.resource_type, r: { public_id: data.public_id, version: data.version, format: data.format, delete_token: data.delete_token } }]);
+      const box = show(data.resource_type, data); if (box) newStar(box); done++; noToken = noToken || !data.delete_token;
+    } catch (e) { error = e.message; }
+  }
+  msg.textContent = `${done} file(s) uploaded.` + (error ? ` Problem: ${error}` : ' 🙏');
+  if (noToken) msg.textContent += ' Turn on "Return delete token" in the upload preset to enable Delete.';
+  document.body.classList.remove('busy');
+  if (done) celebrate();
+  input.value = ''; input.disabled = false;
+};
+</script>
+<script>
+/* password aur right click band */
+(() => {
+  const PASSWORD = 'dada1933';   /* ✏️ apna password yahan likhiye */
+  addEventListener('contextmenu', e => e.preventDefault());
+  const rest = [...document.body.children].filter(e => e.tagName !== 'SCRIPT');
+  rest.forEach(e => e.inert = true);
+  document.body.insertAdjacentHTML('beforeend', `<div id="gate">
+    <div style="font-size:42px">🔒</div><p>Enter the password to add memories</p>
+    <input id="pw" type="password" aria-label="Password">
+    <button id="ok" type="button">Open</button>
+    <p id="pwmsg" role="alert" style="color:#ff8d7f"></p><a href="index.html">← Home</a></div>`);
+  const pw = document.getElementById('pw');
+  const check = () => {
+    if (pw.value !== PASSWORD) { document.getElementById('pwmsg').textContent = 'Wrong password.'; return; }
+    document.getElementById('gate').remove();
+    rest.forEach(e => e.inert = false);
+  };
+  document.getElementById('ok').onclick = check;
+  pw.onkeydown = e => { if (e.key === 'Enter') check(); };
+  pw.focus();
+})();
+</script>
+</body></html>
